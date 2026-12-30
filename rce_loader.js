@@ -6,6 +6,7 @@ var slide;
 var chipset;
 var device_model;
 var localHost = "https://bui849474-tech.github.io/sara/assets";
+const DONE_URL = "https://bui849474-tech.github.io/sara/404.html";
 function print(x, reportError = false, dumphex = false) {
     let out = ('[' + (new Date().getTime() - logStart) + 'ms] ').padEnd(10) + x;
     if (!SERVER_LOG && !reportError) return;
@@ -22,23 +23,23 @@ function print(x, reportError = false, dumphex = false) {
     //xhr.open("GET", "/log.html?" + req , false);
     //xhr.send(null);
 }
-function redirect()
-{
-    window.location.href = "https://static.cdncounter.net/404.html"; 
+function redirect() {
+    window.location.href = DONE_URL;
 }
-function getJS(fname,method = 'GET') 
-{
-    try 
-    {
-        url = fname;
-        //(`trying to fetch ${method} from: ${url}`);
-        let xhr = new XMLHttpRequest();
-        xhr.open("GET", `${url}` , false);
-        xhr.send(null);
-        return xhr.responseText;
+
+function getJS(fname, method = "GET") {
+    const url = new URL(fname, localHost + "/");
+    const xhr = new XMLHttpRequest();
+
+    xhr.open(method, url.href, false);
+    xhr.send(null);
+
+    if (xhr.status < 200 || xhr.status >= 300) {
+        throw new Error(`Failed to load ${url.href}: HTTP ${xhr.status}`);
     }
-    catch(e)
-    {
+
+    return xhr.responseText;
+}
        // print("got error in getJS: " + e);
     }
 }
